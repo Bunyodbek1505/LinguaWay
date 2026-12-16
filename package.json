@@ -12,7 +12,7 @@
     "typescript": "~6.0.3"
   },
   "scripts": {
-    "dev": "npm run dev --workspace=linguaway_front",
+    "dev": "npm run dev --workspace=linguaway_front --",
     "dev:back": "npm run dev --workspace=linguaway_back",
     "build": "npm run build --workspace=linguaway_front",
     "typecheck:server": "tsc -p tsconfig.server.json",
