@@ -1,0 +1,16 @@
+{
+  "name": "linguaway_back",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@linguaway/shared": "0.1.0",
+    "@supabase/supabase-js": "^2.120.1",
+    "grammy": "^1.48.0",
+    "openai": "^7.76.0"
+  },
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=../.env.local src/server.ts",
+    "telegram:configure": "tsx --env-file-if-exists=../.env.local scripts/configure-telegram.ts"
+  }
+}

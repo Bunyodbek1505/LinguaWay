@@ -1,0 +1,22 @@
+{
+  "name": "linguaway",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": ["linguaway_front", "linguaway_back", "shared"],
+  "engines": { "node": "24.x" },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "supabase": "^3.6.0",
+    "tsx": "^4.0.0",
+    "typescript": "~6.0.3"
+  },
+  "scripts": {
+    "dev": "npm run dev --workspace=linguaway_front",
+    "dev:back": "npm run dev --workspace=linguaway_back",
+    "build": "npm run build --workspace=linguaway_front",
+    "typecheck:server": "tsc -p tsconfig.server.json",
+    "lint": "npm run lint --workspace=linguaway_front && npm run typecheck:server",
+    "supabase": "supabase"
+  }
+}
