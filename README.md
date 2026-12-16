@@ -78,7 +78,7 @@ Ikki terminalda:
     npm run dev:back
     npm run dev
 
-Vite bergan manzilni oching va “Supabase ulanishini tekshirish” tugmasini bosing. Backend holati: http://127.0.0.1:3001/api/health. Edge Function alohida kerak bo‘lsa: npm run supabase -- functions serve health --no-verify-jwt. Ish tugagach: npm run supabase -- stop.
+Vite bergan manzilni oching va “Supabase ulanishini tekshirish” tugmasini bosing. Tugma Postgres RPC orqali ulanishni tekshiradi. Backend holati: http://127.0.0.1:3001/api/health. Edge Function uchun: npm run supabase -- functions serve health --no-verify-jwt. Ish tugagach: npm run supabase -- stop.
 
 ## Hosted Supabase
 
@@ -115,10 +115,16 @@ Preview URL hosil bo‘lgach, MINI_APP_URL ga HTTPS preview manzilini belgilang 
     npm run lint
     npm run build
 
-- [ ] Lokal Supabase javobi: frontend tugmasida ulanish ishlaydi.
+- [x] Lokal Supabase javobi: macOS’da frontend tugmasi orqali RPC 200 qaytardi.
+- [x] Node 24.24.0, npm 11.21.3 bilan toza npm ci, lint va build tekshirildi.
+- [x] API limitining 10 so‘rov chegarasi va oddiy foydalanuvchi uchun RPC cheklovi lokal Postgres’da tekshirildi.
+- [ ] Windows va Linux’da o‘rnatish alohida tekshiriladi.
+- [ ] Edge Function ishga tushishi alohida tekshiriladi.
 - [ ] Hosted Supabase: preview ilovasida ulanish alohida tekshiriladi.
 - [ ] Telegram: /start va Mini App ochilishi tekshiriladi.
 - [ ] Vercel: preview URL va /api/health javobi tekshiriladi.
 - [ ] OpenAI: haqiqiy sessiya bilan matn va audio so‘rovlari tekshiriladi.
 
 Supabase ishlamasa docker version, CLI status va .env.local qiymatlarini tekshiring. Edge Function uchun functions serve ni ishga tushiring. Telegram 401 bo‘lsa webhook secret mosligini, 503 bo‘lsa server sozlamalarini tekshiring. AI 401 — sessiya, 429 — limit, 503 — server sozlamalari yoki xizmat holatini tekshirish kerak. Vercel environment o‘zgarsa qayta deploy qiling.
+
+Lokal tekshiruvda Studio, logflare, vector, postgres-meta, mailpit va edge-runtime konteynerlari vaqtincha chiqarib tashlandi. To‘liq stack uchun npm run supabase -- stop va npm run supabase -- start buyruqlarini bajaring. Tasvirlar sekin yuklansa, Docker Hub bilan SUPABASE_INTERNAL_IMAGE_REGISTRY=docker.io npm run supabase -- start buyrug‘ini sinab ko‘ring.
