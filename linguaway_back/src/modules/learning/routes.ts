@@ -1,7 +1,6 @@
-import type { ServerResponse } from 'node:http'
 import type { LearningLevel, PracticeState } from '@linguaway/shared'
 import { generatePracticeReply, synthesizeSpeech, transcribeAudio } from '../../ai.js'
-import { ApiError, type ApiRequest, boundedText, json, readAudio, readJson } from './http.js'
+import { ApiError, type ApiRequest, type ApiResponse, boundedText, json, readAudio, readJson } from './http.js'
 import { decideTurn, utcDay } from './mission.js'
 import { isUuid, verifyTelegramInitData } from './security.js'
 import { createLearningStore, liveAiEnabled, voiceEnabled } from './store.js'
@@ -18,15 +17,15 @@ function requireLive() { if (!liveAiEnabled()) throw new ApiError(503,'Live AI h
 function requireVoice() { if (!voiceEnabled()) throw new ApiError(503,'Voice practice has not been enabled') }
 
 // Store/provider dependencies can be replaced by local test fixtures; the deployed route never installs fixtures.
-type Deps = {
+export type LearningDependencies = {
   store: typeof createLearningStore
   reply: typeof generatePracticeReply
   transcribe: typeof transcribeAudio
   speech: typeof synthesizeSpeech
 }
-const defaults: Deps={store:createLearningStore,reply:generatePracticeReply,transcribe:transcribeAudio,speech:synthesizeSpeech}
+const defaults: LearningDependencies={store:createLearningStore,reply:generatePracticeReply,transcribe:transcribeAudio,speech:synthesizeSpeech}
 
-export async function learningHandler(req: ApiRequest,res:ServerResponse,route:LearningRoute,deps:Deps=defaults):Promise<void> {
+export async function learningHandler(req: ApiRequest,res:ApiResponse,route:LearningRoute,deps:LearningDependencies=defaults):Promise<void> {
   const method=postRoutes.has(route)?'POST':'GET'
   if (req.method!==method) {res.setHeader('Allow',method);json(res,405,{error:'Method not allowed'});return}
   try {

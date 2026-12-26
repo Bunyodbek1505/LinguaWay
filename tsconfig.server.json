@@ -9,5 +9,5 @@
     "types": ["node"],
     "verbatimModuleSyntax": true
   },
-  "include": ["linguaway_back/**/*.ts", "api/**/*.ts"]
+  "include": ["linguaway_back/**/*.ts", "netlify/functions/**/*.ts"]
 }

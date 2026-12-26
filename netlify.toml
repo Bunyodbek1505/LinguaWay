@@ -1,0 +1,23 @@
+# Repository root is the base directory for npm workspaces.
+[build]
+command = "npm run build"
+publish = "linguaway_front/dist"
+
+[build.environment]
+NODE_VERSION = "24"
+
+[functions]
+directory = "netlify/functions"
+node_bundler = "esbuild"
+
+[dev]
+command = "npm run dev -- --host 127.0.0.1 --port 5173"
+targetPort = 5173
+port = 8888
+framework = "#custom"
+
+[[headers]]
+for = "/*"
+[headers.values]
+X-Content-Type-Options = "nosniff"
+Referrer-Policy = "no-referrer"
