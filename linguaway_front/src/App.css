@@ -109,3 +109,15 @@
 
 .dev-check { margin-top:16px; padding:12px; background:#fffef9; border:1px solid #e1e6dc; border-radius:12px; font-size:12px; color:#65776a; }
 .dev-check summary { cursor:pointer; }
+
+.auth-notice { font-size:12px; background:#fff4cd; color:#715525; margin:0 0 12px; padding:10px 13px; border-radius:10px; }
+.live-mission-title { font-size:12px; font-weight:750; padding:10px 12px 0; color:#317a61; }
+.live-loading { padding:13px; font-size:12px; display:flex; flex-direction:column; gap:8px; }
+.live-loading p { margin:0; }
+.live-error { color:#9b322a; background:#fff0ea; padding:8px 10px; border-radius:8px; font-size:12px; margin:6px 12px; }
+.voice-controls { margin:10px 12px 0; }
+.voice-controls p { font-size:10px; color:#68786b; line-height:1.5; margin:0 0 6px; }
+.voice-button { padding:9px 12px; border:1px solid #b5ceba; border-radius:9px; color:#286b52; font-size:12px; background:#edf5e9; font-weight:750; }
+.listen-button { margin-top:5px; border:0; background:transparent; color:#2e7b5c; font-size:11px; padding:4px 6px; }
+.message audio { width:100%; max-width:250px; height:34px; margin-top:4px; }
+.feedback p { margin:4px 0; }
