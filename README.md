@@ -2,9 +2,30 @@
 
 Til o‘rganish uchun Telegram Mini App. Frontend: React, Vite, TypeScript va Phaser. Backend: Supabase Postgres, Auth, Storage va Edge Functions; grammY bot va OpenAI API server funksiyalari. Hosting: Vercel.
 
+## O‘ynaladigan prototip (bosqich 3)
+
+Mavjud texnik poydevor ustida Phaser 2D shaharcha va restoran demo ssenariysi bor.
+Browserda o‘ynash uchun env yoki AI API kaliti talab qilinmaydi:
+
+    npm ci
+    npm run dev
+
+Shaharchada strelkalar, WASD, ekrandagi yo‘nalish tugmalari yoki manzilga bosish orqali yuring.
+Oltin ENTER belgisiga yaqinlashib restoranga kiring, Maya ofitsiant bilan gaplashing,
+ovqat va ichimlik buyurtma qiling, so‘ng hisobni so‘rang.
+Suhbat javoblari ssenariyga asoslangan (real AI emas); XP faqat joriy demo sessiyasida.
+A1/A2 darajasini boshlanishida tanlash mumkin.
+
+    npm test
+    npm run lint
+    npm run build
+
+Telegram autentifikatsiyasi, real AI, voice va serverdagi progress funksiyalari keyingi tasdiqlangan
+bosqichda ishlab chiqiladi. MVP rejasi: [docs/MVP_ARCHITECTURE.md](docs/MVP_ARCHITECTURE.md).
+
 ## Tuzilma
 
-- linguaway_front/ — mavjud Vite ilovasi va Supabase ulanishini tekshirish tugmasi.
+- linguaway_front/ — React/Vite mobil interfeys, Phaser o‘yin va development Supabase tekshiruv paneli.
 - linguaway_back/ — Node server, grammY webhook va OpenAI xizmatlari.
 - shared/ — frontend va backend uchun umumiy TypeScript turlari.
 - supabase/ — lokal konfiguratsiya, migratsiya va health Edge Function.
@@ -78,7 +99,7 @@ Ikki terminalda:
     npm run dev:back
     npm run dev
 
-Vite bergan manzilni oching va “Supabase ulanishini tekshirish” tugmasini bosing. Tugma Postgres RPC orqali ulanishni tekshiradi. Backend holati: http://127.0.0.1:3001/api/health. Edge Function uchun: npm run supabase -- functions serve health --no-verify-jwt. Ish tugagach: npm run supabase -- stop.
+Vite bergan manzilni oching, Developer setup check panelini kengaytiring va “Supabase ulanishini tekshirish” tugmasini bosing. Tugma Postgres RPC orqali ulanishni tekshiradi. Backend holati: http://127.0.0.1:3001/api/health. Edge Function uchun: npm run supabase -- functions serve health --no-verify-jwt. Ish tugagach: npm run supabase -- stop.
 
 ## Hosted Supabase
 

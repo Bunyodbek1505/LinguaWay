@@ -17,6 +17,7 @@
     "build": "npm run build --workspace=linguaway_front",
     "typecheck:server": "tsc -p tsconfig.server.json",
     "lint": "npm run lint --workspace=linguaway_front && npm run typecheck:server",
+    "test": "node --test tests/*.test.mjs",
     "supabase": "supabase"
   }
 }
