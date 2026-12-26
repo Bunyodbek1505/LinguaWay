@@ -1,9 +1,19 @@
-import type { IncomingMessage, ServerResponse } from 'node:http'
-export type ApiRequest = IncomingMessage & { body?: unknown }
+import type { IncomingHttpHeaders } from 'node:http'
+/** Small transport boundary shared by the Node HTTP server and Netlify Fetch functions. */
+export interface ApiRequest extends AsyncIterable<Uint8Array|string> {
+  method?: string
+  headers: IncomingHttpHeaders
+  body?: unknown
+}
+export interface ApiResponse {
+  setHeader(name: string, value: string): unknown
+  writeHead(status: number, headers?: Record<string,string>): ApiResponse
+  end(chunk?: string|Uint8Array): unknown
+}
 export class ApiError extends Error {
   constructor(readonly status: number, message: string) { super(message) }
 }
-export function json(res: ServerResponse, status: number, body: unknown) {
+export function json(res: ApiResponse, status: number, body: unknown) {
   res.writeHead(status, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' })
   res.end(JSON.stringify(body))
 }

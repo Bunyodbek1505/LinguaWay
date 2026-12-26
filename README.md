@@ -1,6 +1,6 @@
 # LinguaWay
 
-Til o‘rganish uchun Telegram Mini App. Frontend: React, Vite, TypeScript va Phaser. Backend: Supabase Postgres, Auth, Storage va Edge Functions; grammY bot va OpenAI API server funksiyalari. Hosting: Vercel.
+Til o‘rganish uchun Telegram Mini App. Frontend: React, Vite, TypeScript va Phaser. Backend: Supabase Postgres, Auth, Storage va Edge Functions; grammY bot va OpenAI API server funksiyalari. Hosting: Netlify (React static build + Node.js Functions).
 
 ## O‘ynaladigan prototip (bosqich 3)
 
@@ -31,7 +31,8 @@ A1/A2 darajasini boshlanishida tanlash mumkin.
 - linguaway_back/ — Node server, grammY webhook va OpenAI xizmatlari.
 - shared/ — frontend va backend uchun umumiy TypeScript turlari.
 - supabase/ — lokal konfiguratsiya, migratsiya va health Edge Function.
-- api/ — Vercel server funksiyalarining kirish nuqtalari.
+- netlify/functions/api.ts — Netlify Functions uchun native Fetch API kirish nuqtasi.
+- netlify.toml — repository root, build, publish va functions sozlamalari.
 - .github/workflows/ci.yml — lint, TypeScript va build tekshiruvlari.
 
 ## Dasturlar
@@ -128,18 +129,36 @@ Yangi Mini App auth va AI oqimi uchun (faqat foydalanuvchi tasdiqlagandan keyin)
 
 **Privacy:** LinguaWay raw audio saqlamaydi; mikrofon ruxsatidan keyin audio transcription provider'ga yuboriladi, foydalanuvchi matnni yuborishdan oldin ko‘radi. Suhbat matni va feedback database'da saqlanadi; productiondan oldin retention va o‘chirish siyosatini kelishish zarur. AI output va AI-generated audio aniqlashtirilgan UI bilan ko‘rsatiladi. Haqiqiy o‘quvchilar ma’lumotlaridan foydalanmasdan oldin privacy review o'tkazing.
 
-## GitHub va Vercel preview
+## GitHub va Netlify preview
 
-GitHub private repository: https://github.com/Bunyodbek1505/LinguaWay . Birinchi push uchun git push -u origin main. GitHub Actions CI ni push yoki pull request ishga tushiradi.
+GitHub private repository: https://github.com/Bunyodbek1505/LinguaWay.
 
-https://vercel.com/ da GitHub repository ni import qiling. Root Directory — repository ildizi; Install Command — npm ci; Build Command — npm run build; Output Directory — linguaway_front/dist. vercel.json bu sozlamalarni beradi. Node.js 24 ni tanlang. Preview environment uchun yuqoridagi Supabase va OpenAI qiymatlarini hamda TELEGRAM_BOT_TOKEN, TELEGRAM_WEBHOOK_SECRET, MINI_APP_URL ni kiriting. Secret qiymatlar faqat serverga tegishli. Preview uchun alohida test bot va Supabase loyihasidan foydalaning.
+Netlify’da GitHub repository'ni import qiling. Tanlangan pilot branch — Netlify konfiguratsiyasi bor branch. Repository root (base) va `netlify.toml` dan foydalaning:
+- Node.js 24, npm workspaces; Build: `npm run build`.
+- Publish: `linguaway_front/dist`; Functions: `netlify/functions`.
+- Frontend mavjud `/api/*` manzillarini ishlatadi; native Netlify Function server modullariga uzatadi. Frontend uchun URL rewrite yoki alohida backend domeni shart emas.
 
-Preview URL hosil bo‘lgach, MINI_APP_URL ga HTTPS preview manzilini belgilang va qayta deploy qiling. Vercel deployment himoyasi Telegram foydalanuvchilari va webhook uchun kirishni to‘smasligini tekshiring. Hostingga kirish sozlamalarini egasi boshqaradi.
+`VITE_SUPABASE_URL` va `VITE_SUPABASE_PUBLISHABLE_KEY` build-time public qiymatlar; mavjud backend env'lari (`SUPABASE_*`, `OPENAI_*`, `TELEGRAM_*`, `MINI_APP_URL`, `LINGUAWAY_*`) Function runtime scope’da saqlanadi. Agar plan scope tanlashni cheklasa, server secret'larini har qanday holatda `VITE_` prefix bilan bermang. Secret yoki tokenni netlify.toml, GitHub yoki chatga yozmang.
+
+Deploy Preview URL aniqlangach, tasdiqlangan test bot uchun `MINI_APP_URL` va `TELEGRAM_WEBHOOK_URL` (HTTPS + /api/telegram) ni shu deploy'ga moslang. Flaglar default false. Hosted migratsiya, bot konfiguratsiyasi, haqiqiy paid model chaqiruvi hamda production deploy egasi tasdiqlagandan keyin. Netlify saytining kirish sozlamalarini ham tekshiring; Telegram test URL brauzer ichida ochilishi kerak.
+
+Local Node + Vite avvalgi buyruqlar bilan ishlaydi. Netlify platform emulyatsiyasi uchun (CLI o‘rnatilgan bo‘lsa):
+
+    netlify dev --filter linguaway_front --offline --no-open
+
+Native Function testlari (API transport va webhook fixture testlari ham):
+
+    npm test
+    npm run test:db
+    npm run lint
+    npm run build
+
+Lokal Netlify CLI package build: `netlify functions:build --filter linguaway_front --src "$PWD/netlify/functions" --functions /tmp/linguaway-functions-build`. Netlify Dev proxy testida /api/health 200, noto‘g‘ri method 405 va disabled AI 503 qaytdi, 12/12 Node testlar va 3/3 E2E o‘tdi. Vercel rollback konfiguratsiyasi oldingi branchlarda saqlangan; mavjud Vercel loyihasi yoki deploymentlari ushbu kod o‘zgarishi bilan o‘chirilmaydi.
 
 ## Telegram test bot
 
 1. Telegram’da @BotFather bilan /newbot orqali test bot yarating. Tokenni faqat server secret sifatida saqlang. MINI_APP_URL HTTPS manzil bo‘lsin.
-2. TELEGRAM_WEBHOOK_SECRET uchun tasodifiy URL-safe qiymat yarating (masalan, macOS/Linux: openssl rand -hex 32). Uni Vercel server environment va lokal .env.local ga kiriting. TELEGRAM_WEBHOOK_URL ni https://PREVIEW_HOST/api/telegram qilib belgilang.
+2. TELEGRAM_WEBHOOK_SECRET uchun tasodifiy URL-safe qiymat yarating (masalan, macOS/Linux: openssl rand -hex 32). Uni Netlify Functions environment va lokal .env.local ga kiriting. TELEGRAM_WEBHOOK_URL ni https://PREVIEW_HOST/api/telegram qilib belgilang.
 3. Lokal ildizda npm run telegram:configure --workspace=linguaway_back ni bajaring. Bu botning webhook va menyu tugmasini sozlaydi. Webhook faqat HTTPS manzilida ishlaydi.
 4. Test botga /start yuboring va LinguaWay tugmasi Mini App’ni ochishini tekshiring. URL yangilansa webhook va menyuni qayta sozlang.
 
@@ -156,13 +175,13 @@ Preview URL hosil bo‘lgach, MINI_APP_URL ga HTTPS preview manzilini belgilang 
 - [ ] Edge Function ishga tushishi alohida tekshiriladi.
 - [ ] Hosted Supabase: preview ilovasida ulanish alohida tekshiriladi.
 - [ ] Telegram: /start va Mini App ochilishi tekshiriladi.
-- [ ] Vercel: preview URL va /api/health javobi tekshiriladi.
+- [ ] Netlify: deploy preview URL va /api/health javobi real hosted muhitda tekshiriladi.
 - [ ] OpenAI: haqiqiy Telegram sessiyasi bilan matn, STT va TTS so‘rovlari tekshiriladi (pullik chaqiruvlar egasi tasdiqlagandan keyin).
 - [x] 4-bosqich lokal unit / mock HTTP testlari; transactional migratsiya test fixture PostgreSQL (PGlite) da o‘tdi.
 - [x] 5-bosqich: 9 Node tests, 4 migratsiya va 2 SQL assertion, 3 Chromium E2E; pilot allowlist, global AI request limit, Realtime adapter fixture.
 - [x] npm audit: 2026-12-26 yakuniy tekshiruvda 0 ma’lum vulnerability (kafolat emas).
 - [ ] Hosted Supabase learning migratsiyasi, real iOS/Android Telegram microphone va progress qayta ochilishi.
 
-Supabase ishlamasa docker version, CLI status va .env.local qiymatlarini tekshiring. Edge Function uchun functions serve ni ishga tushiring. Telegram 401 bo‘lsa webhook secret mosligini, 503 bo‘lsa server sozlamalarini tekshiring. AI 401 — sessiya, 429 — limit, 503 — server sozlamalari yoki xizmat holatini tekshirish kerak. Vercel environment o‘zgarsa qayta deploy qiling.
+Supabase ishlamasa docker version, CLI status va .env.local qiymatlarini tekshiring. Edge Function uchun functions serve ni ishga tushiring. Telegram 401 bo‘lsa webhook secret mosligini, 503 bo‘lsa server sozlamalarini tekshiring. AI 401 — sessiya, 429 — limit, 503 — server sozlamalari yoki xizmat holatini tekshirish kerak. Netlify environment o‘zgarsa qayta deploy qiling.
 
 Lokal tekshiruvda Studio, logflare, vector, postgres-meta, mailpit va edge-runtime konteynerlari vaqtincha chiqarib tashlandi. To‘liq stack uchun npm run supabase -- stop va npm run supabase -- start buyruqlarini bajaring. Tasvirlar sekin yuklansa, Docker Hub bilan SUPABASE_INTERNAL_IMAGE_REGISTRY=docker.io npm run supabase -- start buyrug‘ini sinab ko‘ring.

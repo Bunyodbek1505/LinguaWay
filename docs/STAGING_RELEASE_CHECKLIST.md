@@ -14,7 +14,7 @@
 
 ## Staging blockers and approval gates
 
-1. Vercel project: [linguaway-staging](https://vercel.com/bunyodbek1505s-projects/linguaway-staging). On 2026-12-26 the PR #3 preview redirected the signed-out browser to Vercel login. Confirm the exact deployment and Preview environment. Keep project-wide protection on; request an owner-approved, narrowly scoped way to allow the test Mini App URL into Telegram (for example an approved domain-specific exception if available). Never place an automation bypass secret in the public Mini App URL.
+1. Netlify project: create or select exactly one owner-authorized private pilot site linked to the existing personal GitHub repo; keep production settings untouched until acceptance. Root `netlify.toml` sets Node 24, `npm run build`, `linguaway_front/dist` and `netlify/functions`. Confirm Preview/branch environment settings and current plan credit/billing before deployment. The previous Vercel preview redirected a signed-out browser to login; on 2026-12-26 the owner chose Netlify instead. Do not delete the previous hosting/account without separate approval. Confirm the exact HTTPS Netlify deploy URL opens inside Telegram and the webhook is reachable without host authentication blocking Telegram. [Netlify Functions](https://docs.netlify.com/build/functions/overview/) · [Netlify environment scopes](https://docs.netlify.com/build/functions/environment-variables/).
 2. Supabase: identify a disposable staging project, confirm migration history and backup/snapshot strategy, check pending migrations in read-only dry-run, then ask for approval to apply only `20261226000000_learning_mvp.sql` and `20261226000001_pilot_budget.sql` if the initial migrations are already present. Never reset a linked remote database. [Official migration guide](https://supabase.com/docs/guides/deployment/database-migrations).
 3. Telegram: confirm test bot and HTTPS Mini App URL, whitelist the approved adult tester's numeric Telegram user ID in server environment; max five IDs. Do not reveal bot token, webhook secret, Supabase service key, session token or OpenAI key. Confirm webhook configuration before any change; never reconfigure a production bot for a pilot.
 4. Provider: verify current model availability and project billing controls before enabling. Current recommended config: `OPENAI_TEXT_MODEL=gpt-6-luna`, `OPENAI_STT_MODEL=gpt-transcribe`, `OPENAI_TTS_MODEL=gpt-realtime-2.1-mini`, `OPENAI_TTS_VOICE=alloy`. [Model retirement schedule](https://developers.openai.com/api/docs/deprecations) lists 2027-01-14 for gpt-4.1-mini and 2027-01-06 for gpt-4o-mini-tts. Realtime TTS uses a new WebSocket endpoint, not the legacy Speech API. No actual model calls were made during local verification.
@@ -22,7 +22,7 @@
 
 ## Real-device acceptance (not yet completed)
 
-- [ ] In Telegram on Android, open the approved test bot Mini App without a Vercel login wall; only allowlisted user succeeds.
+- [ ] In Telegram on Android, open the approved test bot Mini App without a hosting login wall; only allowlisted user succeeds.
 - [ ] Repeat on iOS; selected A1/A2 level, game movement and on-screen controls work; responsive layout remains readable.
 - [ ] Place an order with typed English, receive actual scenario-bound feedback, and check that HELP gives English/Uzbek bill phrase.
 - [ ] Test microphone permission denied, then text-only completion; no raw audio persists.
@@ -35,5 +35,11 @@
 ## Release sequence (separate approval required)
 
 Review stacked branches and CI. PR #1 contains initial OSS docs and must be refreshed for verified actual state. PR #2 implements town/restaurant; PR #3 implements learning services; Phase 5 hardens/test covers pilot. Merge approved changes in order, retarget dependent PRs where necessary, verify exact main commit and deployed test result; then, only after the real pilot passes and owner approval, cut v0.1.0. Do not publish a public repository or claim a release before licensing and history checks.
+
+## Netlify transport migration (2026-12-26)
+
+The native function exposes the same 12 API paths on one deploy bundle. Existing Node HTTP behavior is retained through the shared router; only the transport layer changes. Telegram webhook secret is checked before grammY initialization, binary STT bodies are streamed with the same size limit, and WAV responses retain their MIME type. Vercel-specific adapters and config are retired in this branch; historical builds remain untouched.
+
+Netlify CLI 27.33.0 built the function locally for Node.js 24 and generated a deployment manifest containing all 12 routes. The extracted bundle returned HTTP 200 from the health handler. Netlify Dev offline verified root 200, /api/health 200, wrong method 405 and disabled legacy AI 503. 12/12 Node tests, four migrations and two SQL assertions, lint/typecheck/build, and all three Playwright E2E tests through the local Netlify Dev proxy passed. These are local emulator/bundle checks, not a hosted deployment or real service verification.
 
 A working demo demonstrates a product, not open-source ecosystem dependence. The Claude OSS application must report only verified facts; no fabricated adoption, downloads, contributors or duplicate applications.

@@ -11,7 +11,8 @@ A1 and A2 use different introductory scripts. A learning loop is: explore → en
 - `src/features/conversation/`: deterministic demo state machine, menu, goal hints and chat.
 - `linguaway_back/src/`: Node.js + grammY + Supabase/OpenAI endpoints and learning modules.
 - `shared/`: existing TypeScript contract workspace.
-- `api/`: Vercel adapters for auth, practice, progress and voice.
+- `netlify/functions/api.ts`: native Fetch function with explicit paths for auth, practice, progress, voice and webhook.
+- `netlify.toml`: repository-root build/publish/functions configuration.
 - `supabase/`: base and learning migrations.
 - `tests/stage3.test.mjs`: deterministic dialogue, goal completion and movement/collision tests.
 - `tests/stage4.test.mjs`: signed Telegram fixtures, deterministic mission checks and mock-provider HTTP tests.
@@ -34,7 +35,7 @@ React and Phaser communicate through typed status events and explicit actions; s
 | LW-10 | Staging demo, release, video and verified evidence | Pilot gate pending; not released |
 
 ## Backend implementation for Phase 4 (feature-gated)
-Keep the modular Node backend and Vercel adapters. Verify signed Telegram initData and freshness server-side. Use an opaque expiring application session token stored hashed in the database, delivered with a secure transport and never exposed in application logs. Scope server queries to the validated learner; enable RLS with direct anonymous/authenticated access denied for server-only tables. Supabase service credentials are server-only; service-role access bypasses RLS, so ownership checks are mandatory. Existing AI route authorization must be adapted and tested, not bypassed.
+Keep the modular Node backend; the Netlify Fetch adapter and local Node HTTP server share the application dispatcher. Verify signed Telegram initData and freshness server-side. Use an opaque expiring application session token stored hashed in the database, delivered with a secure transport and never exposed in application logs. Scope server queries to the validated learner; enable RLS with direct anonymous/authenticated access denied for server-only tables. Supabase service credentials are server-only; service-role access bypasses RLS, so ownership checks are mandatory. Existing AI route authorization must be adapted and tested, not bypassed.
 
 Implemented tables: learners, auth_sessions, scenarios, practice_sessions, messages, feedback, missions, mission_progress, xp_events. Unique Telegram IDs, foreign keys, per-learner ownership, session expiry, unique XP event IDs and bounded retention are required. Do not persist raw recordings.
 

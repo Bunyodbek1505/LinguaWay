@@ -20,3 +20,6 @@ supabase/.env*
 # Playwright test artifacts
 playwright-report/
 test-results/
+
+# Netlify local project state and build output
+.netlify/
