@@ -10,7 +10,7 @@ import './App.css'
 
 function App() {
   const [levelChoice, setLevelChoice] = useState<LanguageLevel|null>(null)
-  const [world, setWorld] = useState<WorldStatus>({ location: 'town', interaction: null })
+  const [world, setWorld] = useState<WorldStatus>({ location: 'town', interaction: null, guide:'right' })
   const [session, setSession] = useState(() => newSession('A1'))
   const [chatOpen, setChatOpen] = useState(false)
   const [chatMode,setChatMode]=useState<'demo'|'live'>('demo')
@@ -59,8 +59,8 @@ function App() {
           <div className="game-toolbar"><div><span className="location-dot" /> {world.location === 'town' ? 'LinguaWay Town' : 'The Green Bistro'}</div><span>2D exploration</span></div>
           <div className="world-panel">
             <GameWorld bridge={{ status: setWorld, talk: openChat }} controlsRef={controls} />
-            <div className="game-instruction">
-              {world.location === 'town' ? 'Head right along the path to the golden ENTER marker.' : 'Find Maya at the counter to practise English.'}
+            <div className="game-instruction" data-testid="world-guide" data-direction={world.guide??''}>
+              {world.guide?'Move '+world.guide+(world.location==='town'?' toward the bistro.':' toward Maya.'):world.location==='town'?'Entrance reached. Enter the restaurant!':'Talk to Maya at the counter.'}
             </div>
             <div className="movement-controls" aria-label="Movement controls">
               {([{ label: 'Move up', arrow: '↑', x: 0, y: -1 }, { label: 'Move left', arrow: '←', x: -1, y: 0 }, { label: 'Move down', arrow: '↓', x: 0, y: 1 }, { label: 'Move right', arrow: '→', x: 1, y: 0 }]).map(direction => <button

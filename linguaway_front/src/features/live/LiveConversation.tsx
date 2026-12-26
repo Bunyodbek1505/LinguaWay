@@ -51,7 +51,7 @@ export function LiveConversation({session,busy,error,voiceEnabled,onSend,onClose
       <div className="live-mission-title">{session.mission.title} · {session.accepted}/3 goals</div>
       <div className="messages" role="log" aria-live="polite">{session.messages.map(message=><div className={'message '+message.role} key={message.id}>
         <span>{message.role==='waiter'?'Maya':'You'}</span><p>{message.text}</p>
-        {message.role==='waiter'&&voiceEnabled&&<button className="listen-button" type="button" disabled={speaking||busy} onClick={()=>playMessage(message.id)}>🔊 {speaking?'Preparing…':'Listen'}</button>}
+        {message.role==='waiter'&&voiceEnabled&&<button className="listen-button" type="button" disabled={speaking||busy} onClick={()=>playMessage(message.id)}>🔊 {speaking?'Preparing…':'Listen to AI voice'}</button>}
         {audio?.id===message.id&&<audio src={audio.url} controls preload="none" aria-label="AI-generated voice"/>}
       </div>)}<div ref={end}/></div>
       {speechError&&<p className="live-error" role="alert">{speechError}</p>}

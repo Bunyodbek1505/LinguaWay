@@ -3,8 +3,9 @@ import type { LearningLevel, LearningFeedback, LearnerProfile, LearningProgress,
 import { ApiError } from './http.js'
 import { acceptedGoals, greeting, missionForDay, utcDay, type TurnDecision } from './mission.js'
 import { digest, isSessionToken, makeSessionToken } from './security.js'
+import { pilotConfig, requirePilotTester, type PilotConfig } from './pilot.js'
 
-interface Learner { id: string; level: LearningLevel }
+interface Learner { id: string; level: LearningLevel; telegram_id: string }
 interface SessionRow {
   id: string; learner_id: string; mission_id: string; day: string; level: LearningLevel
   step: PracticeStep; ordered: string | null; drink: string | null; attempts: number; version: number
@@ -24,19 +25,22 @@ export function createLearningStore() {
   const secret = process.env.SUPABASE_SECRET_KEY
   if (!url || !secret) throw new ApiError(503,'Learning database is not configured')
   const db = createClient(url,secret,{ auth:{ persistSession:false,autoRefreshToken:false } })
-  return new LearningStore(db)
+  return new LearningStore(db,pilotConfig())
 }
 
 export class LearningStore {
-  constructor(private readonly db: SupabaseClient) {}
+  constructor(private readonly db: SupabaseClient, private readonly pilot: PilotConfig) {}
 
   async learner(id: string): Promise<Learner> {
-    const { data,error } = await this.db.from('learners').select('id,level').eq('id',id).maybeSingle()
+    const { data,error } = await this.db.from('learners').select('id,level,telegram_id').eq('id',id).maybeSingle()
     if (error) dbError()
     if (!data) throw new ApiError(401,'Session expired')
-    return data as Learner
+    const learner=data as Learner
+    requirePilotTester(learner.telegram_id,this.pilot)
+    return learner
   }
   async login(telegramId: string, claimHash: string) {
+    requirePilotTester(telegramId,this.pilot)
     const token = makeSessionToken()
     const expiresAt = new Date(Date.now()+12*60*60*1000).toISOString()
     const { data,error } = await this.db.rpc('learning_login',{
@@ -65,7 +69,7 @@ export class LearningStore {
       progress:await this.progress(learner.id),mission:missionForDay(utcDay()) }
   }
   async consume(learnerId: string) {
-    const {data,error} = await this.db.rpc('learning_consume_request',{ p_learner:learnerId })
+    const {data,error} = await this.db.rpc('learning_consume_pilot_request',{ p_learner:learnerId,p_daily_cap:this.pilot.dailyRequests })
     if (error) dbError()
     if (!data) throw new ApiError(429,'Practice limit reached. Try later.')
   }

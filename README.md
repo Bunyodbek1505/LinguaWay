@@ -17,10 +17,13 @@ Suhbat javoblari ssenariyga asoslangan (real AI emas); XP faqat joriy demo sessi
 A1/A2 darajasini boshlanishida tanlash mumkin.
 
     npm test
+    npm run test:db
     npm run lint
     npm run build
+    npx playwright install chromium
+    npm run test:e2e
 
-4-bosqichda Telegram autentifikatsiyasi, AI/voice integratsiyasi va serverdagi progress kodi qo‘shildi. Ular standart holatda o‘chiq; lokal demo ishlashda davom etadi. Staging sozlash va haqiqiy servis sinovi alohida tasdiqdan keyin. MVP rejasi: [docs/MVP_ARCHITECTURE.md](docs/MVP_ARCHITECTURE.md).
+4-bosqichda Telegram auth, AI/voice, progress kodi qo‘shildi. 5-bosqichda test, private pilot allowlist, global request cap va yangi Realtime voice adapteri tayyorlandi. Live flaglar standart holatda o‘chiq; lokal demo ishlashda davom etadi. Hosted sozlash va real pilot hali tasdiq talab qiladi. [Staging checklist](docs/STAGING_RELEASE_CHECKLIST.md). MVP rejasi: [docs/MVP_ARCHITECTURE.md](docs/MVP_ARCHITECTURE.md).
 
 ## Tuzilma
 
@@ -115,13 +118,13 @@ https://platform.openai.com/ da loyiha, billing va API key ni egasi sozlaydi. OP
 
 Yangi Mini App auth va AI oqimi uchun (faqat foydalanuvchi tasdiqlagandan keyin):
 - Local/staging Supabase’da barcha migratsiyalarni qo‘llang, aynan kerakli loyiha tanlanganini tekshiring.
-- Telegram bot secret va server Supabase env sozlangan bo‘lsa, `LINGUAWAY_TELEGRAM_AUTH_ENABLED=true` qilib Telegram loginni yoqing.
+- Telegram bot secret va server Supabase env sozlangandan keyin max 5 ta tasdiqlangan Telegram user ID bilan `LINGUAWAY_PILOT_TELEGRAM_IDS`ni belgilang. Alohida egasi tasdiqlagach `LINGUAWAY_TELEGRAM_AUTH_ENABLED=true` orqali loginni yoqing.
 - Oldindan budjet va provider kalitlarini tekshirib, `LINGUAWAY_LIVE_AI_ENABLED=true` orqali model chaqiruvlarini yoqing. Standart false.
-- STT uchun `OPENAI_STT_MODEL`, TTS uchun `OPENAI_TTS_MODEL` va `OPENAI_TTS_VOICE` belgilang. Model/voice nomlari egasi tanlagan konfiguratsiya.
+- STT uchun `OPENAI_STT_MODEL`, TTS uchun `OPENAI_TTS_MODEL` va `OPENAI_TTS_VOICE` belgilang. Tavsiya etilgan yangi konfiguratsiya: `gpt-6-luna` (text), `gpt-transcribe` (STT), `gpt-realtime-2.1-mini` (voice), `alloy`. Realtime adapter serverda bitta audio-only response olib, WAV qaytaradi. Eski gpt-4.1-mini va gpt-4o-mini-tts modelari 2027-yil yanvarda to‘xtatilishi rejalashtirilgan; [rasmiy deprecation jadvali](https://developers.openai.com/api/docs/deprecations). Hosted env hali o‘zgartirilmagan.
 - Signed Telegram initData POST /api/auth/telegram orqali tekshiriladi; qolgan learning API'lar Authorization: Bearer <opaque session token> talab qiladi. Sessiya 12 soat; client refresh uchun token sessionStorage'da Telegram launch payload fingerprint’iga bog‘langan holda saqlanadi.
 - /api/practice/start, /api/practice/message, /api/practice/finish, /api/me, /api/missions, /api/progress, /api/transcribe va /api/speech yangi oqimni xizmat qiladi.
-- AI so‘rovlari: daqiqasiga 10 ta, UTC kuniga 60 ta; practice session maksimal 30 turn/kun. 4 MiB raw audio, 20 soniyagacha UI recording. AI javobi mukofotni mustaqil belgilamaydi; server 3 ta goal va DB transaction orqali 30 XP'ni kuniga bir marta beradi.
-- /api/text va eski Supabase bearer /api/transcribe yo‘li compatibility uchun qoldirilgan, alohida `LINGUAWAY_LEGACY_AI_ENABLED=true` talab qiladi. Odatiy Mini App uchun uni yoqmang.
+- AI so‘rovlari: daqiqasiga 10 ta, UTC kuniga 60 ta har bir learner uchun; pilot barcha testerlar bo‘yicha jami `LINGUAWAY_PILOT_DAILY_REQUEST_LIMIT` (default 12, max 60) request/kun. Bu dollar limiti emas.  practice session maksimal 30 turn/kun. 4 MiB raw audio, 20 soniyagacha UI recording. AI javobi mukofotni mustaqil belgilamaydi; server 3 ta goal va DB transaction orqali 30 XP'ni kuniga bir marta beradi.
+- /api/text va eski Supabase bearer /api/transcribe yo‘li compatibility uchun qoldirilgan, alohida `LINGUAWAY_LEGACY_AI_ENABLED=true` talab qiladi. Odatiy Mini App uchun uni yoqmang; Telegram pilot flag yoqilganda legacy endpointlar avtomatik bloklanadi.
 
 **Privacy:** LinguaWay raw audio saqlamaydi; mikrofon ruxsatidan keyin audio transcription provider'ga yuboriladi, foydalanuvchi matnni yuborishdan oldin ko‘radi. Suhbat matni va feedback database'da saqlanadi; productiondan oldin retention va o‘chirish siyosatini kelishish zarur. AI output va AI-generated audio aniqlashtirilgan UI bilan ko‘rsatiladi. Haqiqiy o‘quvchilar ma’lumotlaridan foydalanmasdan oldin privacy review o'tkazing.
 
@@ -156,6 +159,8 @@ Preview URL hosil bo‘lgach, MINI_APP_URL ga HTTPS preview manzilini belgilang 
 - [ ] Vercel: preview URL va /api/health javobi tekshiriladi.
 - [ ] OpenAI: haqiqiy Telegram sessiyasi bilan matn, STT va TTS so‘rovlari tekshiriladi (pullik chaqiruvlar egasi tasdiqlagandan keyin).
 - [x] 4-bosqich lokal unit / mock HTTP testlari; transactional migratsiya test fixture PostgreSQL (PGlite) da o‘tdi.
+- [x] 5-bosqich: 9 Node tests, 4 migratsiya va 2 SQL assertion, 3 Chromium E2E; pilot allowlist, global AI request limit, Realtime adapter fixture.
+- [x] npm audit: 2026-12-26 yakuniy tekshiruvda 0 ma’lum vulnerability (kafolat emas).
 - [ ] Hosted Supabase learning migratsiyasi, real iOS/Android Telegram microphone va progress qayta ochilishi.
 
 Supabase ishlamasa docker version, CLI status va .env.local qiymatlarini tekshiring. Edge Function uchun functions serve ni ishga tushiring. Telegram 401 bo‘lsa webhook secret mosligini, 503 bo‘lsa server sozlamalarini tekshiring. AI 401 — sessiya, 429 — limit, 503 — server sozlamalari yoki xizmat holatini tekshirish kerak. Vercel environment o‘zgarsa qayta deploy qiling.

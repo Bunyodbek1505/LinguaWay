@@ -54,7 +54,7 @@ export async function aiHandler(req: Request, res: ServerResponse, kind: 'text' 
   }
   if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); json(res, 405, { error: 'Method not allowed' }); return }
   try {
-    if (process.env.LINGUAWAY_LIVE_AI_ENABLED !== 'true' || process.env.LINGUAWAY_LEGACY_AI_ENABLED !== 'true') { json(res, 503, { error: 'Legacy AI route not enabled' }); return }
+    if (process.env.LINGUAWAY_LIVE_AI_ENABLED !== 'true' || process.env.LINGUAWAY_LEGACY_AI_ENABLED !== 'true' || process.env.LINGUAWAY_TELEGRAM_AUTH_ENABLED === 'true') { json(res, 503, { error: 'Legacy AI route not enabled' }); return }
     if (!await authorize(req, res)) return
     if (kind === 'text') {
       const body = JSON.parse((await readBody(req, 16_384)).toString()) as { input?: unknown }
