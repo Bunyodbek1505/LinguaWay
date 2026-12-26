@@ -2,6 +2,7 @@ import { createServer } from 'node:http'
 import { health } from './health.js'
 import { telegramWebhook } from './telegram.js'
 import { aiHandler } from './api-ai.js'
+import { learningHandler, learningPaths } from './modules/learning/routes.js'
 
 const port = Number(process.env.PORT || 3001)
 createServer(async (req, res) => {
@@ -12,6 +13,8 @@ createServer(async (req, res) => {
     await telegramWebhook(req, res)
   } else if (path === '/api/text' || path === '/api/transcribe') {
     await aiHandler(req, res, path === '/api/text' ? 'text' : 'transcribe')
+  } else if (Object.hasOwn(learningPaths,path)) {
+    await learningHandler(req,res,learningPaths[path])
   } else {
     res.writeHead(404).end()
   }
