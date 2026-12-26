@@ -54,6 +54,7 @@ test('daily mission rotates, checks required items and never allows skipped step
 
 test('HTTP route enforces auth, feature gates, ownership, request retry and voice restrictions using test fixtures',async()=>{
   process.env.TELEGRAM_BOT_TOKEN=testToken
+  process.env.LINGUAWAY_PILOT_TELEGRAM_IDS='123456'
   process.env.OPENAI_API_KEY='fixture-not-a-real-key'
   process.env.OPENAI_TEXT_MODEL='fixture'
   process.env.OPENAI_STT_MODEL='fixture'
@@ -83,7 +84,7 @@ test('HTTP route enforces auth, feature gates, ownership, request retry and voic
     },
   }
   const deps={store:()=>store,reply:async(_state,_input,decision)=>{providerCalls++;return{reply:decision.outcome,feedback:{correction:'Good',explanation:'Yaxshi',vocabulary:['bill']}}},
-    transcribe:async()=>{voiceCalls++;return 'Salad please'},speech:async()=>{voiceCalls++;return Buffer.from([1,2,3])}}
+    transcribe:async()=>{voiceCalls++;return 'Salad please'},speech:async()=>{voiceCalls++;return {bytes:Buffer.from([1,2,3]),contentType:'audio/wav'}}}
   const server=createServer((req,res)=>learningHandler(req,res,req.url==='/api/transcribe'?'transcribe':learningPaths[req.url],deps))
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
   const base='http://127.0.0.1:'+server.address().port
@@ -92,6 +93,7 @@ test('HTTP route enforces auth, feature gates, ownership, request retry and voic
     assert.equal((await send('/api/me',undefined,null)).status,401)
     const invalid=await send('/api/auth/telegram',{initData:'bad'},null)
     assert.equal(invalid.status,401)
+    assert.equal((await send('/api/auth/telegram',{initData:signedInitData(777)},null)).status,403)
     const initData=signedInitData()
     assert.equal((await send('/api/auth/telegram',{initData},null)).status,200)
     assert.equal((await send('/api/auth/telegram',{initData},null)).status,409)
@@ -118,7 +120,7 @@ test('HTTP route enforces auth, feature gates, ownership, request retry and voic
     assert.equal((await send('/api/practice/finish',{sessionId:session.id},otherToken)).status,404)
     assert.equal((await send('/api/speech',{sessionId:session.id,messageId:session.messages[1].id})).status,404)
     const audio=await send('/api/speech',{sessionId:session.id,messageId:session.messages[0].id})
-    assert.equal(audio.headers.get('Content-Type'),'audio/mpeg')
+    assert.equal(audio.headers.get('Content-Type'),'audio/wav')
     assert.equal((await audio.arrayBuffer()).byteLength,3)
     const stt=await fetch(base+'/api/transcribe',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'audio/webm'},body:Buffer.from([1,2,3])})
     assert.equal((await stt.json()).text,'Salad please')
@@ -127,6 +129,6 @@ test('HTTP route enforces auth, feature gates, ownership, request retry and voic
     assert.equal(jsonAudio.status,415)
   }finally{
     await new Promise(resolve=>server.close(resolve))
-    for(const key of ['TELEGRAM_BOT_TOKEN','OPENAI_API_KEY','OPENAI_TEXT_MODEL','OPENAI_STT_MODEL','OPENAI_TTS_MODEL','OPENAI_TTS_VOICE','LINGUAWAY_LIVE_AI_ENABLED'])delete process.env[key]
+    for(const key of ['TELEGRAM_BOT_TOKEN','LINGUAWAY_PILOT_TELEGRAM_IDS','OPENAI_API_KEY','OPENAI_TEXT_MODEL','OPENAI_STT_MODEL','OPENAI_TTS_MODEL','OPENAI_TTS_VOICE','LINGUAWAY_LIVE_AI_ENABLED'])delete process.env[key]
   }
 })

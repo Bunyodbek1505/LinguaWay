@@ -3,7 +3,8 @@ import { distance, movePlayer, type Obstacle, type Point } from './geometry'
 
 export type Location = 'town' | 'restaurant'
 export type Interaction = 'enter' | 'talk' | 'exit'
-export type WorldStatus = { location: Location; interaction: Interaction | null }
+export type GuideDirection = 'up'|'down'|'left'|'right'
+export type WorldStatus = { location: Location; interaction: Interaction | null; guide: GuideDirection | null }
 export type WorldBridge = {
   status: (state: WorldStatus) => void
   talk: () => void
@@ -27,6 +28,7 @@ export function createWorld(parent: HTMLDivElement, bridge: WorldBridge) {
     private target: Point | null = null
     private touch: Point = { x: 0, y: 0 }
     private prompt: Interaction | null = null
+    private guide: GuideDirection | null = null
     private keys: Record<string, Phaser.Input.Keyboard.Key> | undefined
     private pausedForChat = false
 
@@ -180,7 +182,15 @@ export function createWorld(parent: HTMLDivElement, bridge: WorldBridge) {
         this.game.events.off('world-interact', this.interact, this)
         this.game.events.off('world-chat', this.setChat, this)
       })
-      bridge.status({ location: this.place, interaction: null })
+      this.guide=this.directionToGoal()
+      bridge.status({location:this.place,interaction:null,guide:this.guide})
+    }
+
+    private directionToGoal():GuideDirection|null {
+      const destination=this.destinations[0]?.point
+      if(!destination||distance(this.position,destination)<65)return null
+      const dx=destination.x-this.position.x,dy=destination.y-this.position.y
+      return Math.abs(dx)>=Math.abs(dy)?(dx>=0?'right':'left'):(dy>=0?'down':'up')
     }
 
     private pointTo(pointer: Phaser.Input.Pointer) {
@@ -235,9 +245,11 @@ export function createWorld(parent: HTMLDivElement, bridge: WorldBridge) {
         this.player.setPosition(next.x, next.y)
       }
       const near = this.destinations.find(d => distance(this.position, d.point) < 65)?.interaction ?? null
-      if (near !== this.prompt) {
+      const guide=this.directionToGoal()
+      if (near !== this.prompt||guide!==this.guide) {
         this.prompt = near
-        bridge.status({ location: this.place, interaction: near })
+        this.guide=guide
+        bridge.status({ location: this.place, interaction: near, guide })
       }
     }
   }

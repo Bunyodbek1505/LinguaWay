@@ -5,6 +5,7 @@ import { ApiError, type ApiRequest, boundedText, json, readAudio, readJson } fro
 import { decideTurn, utcDay } from './mission.js'
 import { isUuid, verifyTelegramInitData } from './security.js'
 import { createLearningStore, liveAiEnabled, voiceEnabled } from './store.js'
+import { requirePilotTester } from './pilot.js'
 
 export type LearningRoute = 'login'|'me'|'missions'|'start'|'message'|'finish'|'transcribe'|'speech'|'progress'
 export const learningPaths: Record<string, LearningRoute> = {
@@ -37,6 +38,7 @@ export async function learningHandler(req: ApiRequest,res:ServerResponse,route:L
       const value=boundedText(body.initData,16_384)
       const identity=verifyTelegramInitData(value,botToken)
       if (!identity) throw new ApiError(401,'Invalid or expired Telegram sign-in. Reopen the Mini App.')
+      requirePilotTester(identity.telegramId)
       json(res,200,await store.login(identity.telegramId,identity.claimHash))
       return
     }
@@ -73,8 +75,8 @@ export async function learningHandler(req: ApiRequest,res:ServerResponse,route:L
       if (!message) throw new ApiError(404,'Waiter message not found')
       await store.consume(learner.id)
       const audio=await deps.speech(message.text)
-      res.writeHead(200,{'Content-Type':'audio/mpeg','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'})
-      res.end(audio);return
+      res.writeHead(200,{'Content-Type':audio.contentType,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'})
+      res.end(audio.bytes);return
     }
     if (route==='message') {
       requireLive()
