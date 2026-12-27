@@ -10,7 +10,7 @@
 - The demo is a scripted A1/A2 language-learning experience with English practice and Uzbek guidance, not live AI or production learner tracking.
 - The default branch has the technical foundation. See [playable prototype PR #2](https://github.com/Bunyodbek1505/LinguaWay/pull/2), [learning backend PR #3](https://github.com/Bunyodbek1505/LinguaWay/pull/3), [pilot safeguards PR #4](https://github.com/Bunyodbek1505/LinguaWay/pull/4), and [Netlify hosting PR #5](https://github.com/Bunyodbek1505/LinguaWay/pull/5). These are open PRs, not merged or proof of hosted live functionality.
 - PR #5 reports 12 Node tests, four database migrations, two SQL assertion scripts, and three browser tests passing locally. Hosted Supabase, actual Telegram sessions and paid AI/voice calls remain unverified. The latest branch also has a failing Vercel deployment status; that does not establish a Netlify failure.
-- No root LICENSE was found on main or the Netlify branch. A public repository alone is not an open-source license. A rights review and the owner's license choice are required.
+- The maintainer selected MIT for original LinguaWay software and documentation; the license is proposed on documentation PR #1. Third-party rights audit and main-branch integration remain pending. The separate [English Speaking repository](https://github.com/Bunyodbek1505/eng_speaking) already has an MIT license and recent public activity; neither fact alone establishes a qualifying impact track.
 - No verified qualifying downstream dependency, monthly package download, external-contributor or significant ecosystem reliance evidence was identified. The official program evaluates the individual, so other qualifying OSS work may be relevant.
 
 ## Intended use of Claude Ultra (English draft)
@@ -26,13 +26,13 @@ This matters because building a safe, maintainable educational game involves muc
 The separate qualification field is limited to 500 words. Add only verified evidence of an existing program track, with direct source links to the applicable project, approved license, public contributions and downstream ecosystem reliance or the relevant published threshold. Do not treat the demo, planned public contribution, or the project’s importance to its developer as proof of eligibility.
 
 - Account: Bunyodbek1505; public repository history dates back to 2022.
-- Recent public project activity: commits and open PRs in December 2026. Whether this meets public open-source activity depends on approved-license work and the applicant's actual role.
+- Recent public project activity: commits and open PRs in December 2026. The separate MIT-licensed English Speaking repository has a substantive public commit dated December 11, 2026.
 - Eligibility track: not verified. No external public merged PR in the last 12 months was found in the available GitHub search. Review any additional independently verifiable OSS work before concluding.
 - The applicant must also satisfy age, residency, account standing, affiliation and other general requirements under the official terms.
 
 ## Submission decision
 
-Do not submit an unsupported eligibility claim or duplicate application. First confirm the eligibility track and the lawful open-source license/rights for the qualifying project. Review the final form and applicant details. The program is a personal six-month subscription; overages may be charged, and acceptance is discretionary.
+Do not submit an unsupported eligibility claim or duplicate application. Confirm whether an application already exists, then verify the eligibility track and the lawful open-source license/rights for the qualifying project. Review the final form and applicant details. The program is a personal six-month subscription; overages may be charged, and acceptance is discretionary.
 
 Official application: https://claude.com/contact-sales/claude-for-oss  
 Official terms: https://www.anthropic.com/claude-for-oss-terms
