@@ -1,29 +1,35 @@
-# Repository review for Claude OSS preparation
+# LinguaWay — repository and application readiness
 
-Reviewed: 2026-12-26
+Reviewed: 2026-12-27
 
-## Verified from repository
+## Status
 
-- Private repository at the time of review; default branch `main`.
-- npm workspaces: `linguaway_front`, `linguaway_back`, and `shared`.
-- React/Vite/TypeScript frontend; `src/App.tsx` renders the Vite starter interface and a development-only connectivity check.
-- Backend code includes Node.js, grammY and OpenAI dependencies.
-- Supabase configuration/migrations and Vercel API entrypoints are present.
-- GitHub Actions `.github/workflows/ci.yml` runs install, lint and build checks.
-- Existing root README provides environment and local setup instructions, and marks live external integrations as not fully verified.
-- No root LICENSE file was observed.
+| Area | Result |
+|---|---|
+| Repository | Public; default branch is main |
+| Account history | Public repository history from 2022; recent LinguaWay activity in December 2026 |
+| Demo | Working Netlify browser demo: three restaurant objectives completed, +30 demo XP |
+| Latest development | PRs #2–#5 form an unmerged stack: game, gated backend, pilot testing, Netlify adapter |
+| Tests | Latest PR reports 12 Node tests, four migrations/two SQL assertions, and three browser tests locally |
+| Hosted live backend | Not established; Telegram, hosted Supabase, paid AI/voice remain gated |
+| License | No root LICENSE found on main or Netlify branch; OSI license/rights review pending |
+| Ecosystem reach | No qualifying dependency/adoption or external contribution threshold verified |
+| Application | Intended-use draft updated; qualifications not yet verified; not submitted |
 
-## Gaps before a strong public OSS application
+## Next release steps
 
-1. Not yet openly accessible because the repo is private.
-2. A proper OSI-approved license is missing (requires rights review).
-3. No verified evidence of qualifying public dependents, downloads, 20 merged external contributors or 100 external merged PRs.
-4. Frontend remains a scaffold; no verified playable learning experience.
-5. Public demo, screenshot and testing evidence are incomplete.
-6. Review repository history, secrets and media licenses before public release.
+1. Confirm ownership/licensing of source, assets and third-party dependencies; choose an OSI-approved license only after the rights audit. Review Git history for secrets and avoid publishing any student information.
+2. Review and test the stacked changes (#2 → #3 → #4 → #5); resolve CI/deployment failures, verify a clean guest build and preserve the existing public demo. The main branch remains unchanged pending owner approval.
+3. Add a concise public project overview, exact demo URL, setup/test instructions, and contributor guidance; keep scripted demo and gated services clearly distinguished.
+4. Once a stable, rights-cleared revision is approved, release it with honest notes. Focus on reusable scenario/data definitions, deterministic tests and external developers/educators who actually reuse them; gather genuine evidence, not artificial metrics.
+5. Reassess Anthropic's general requirements and qualifying track against the applicant's entire OSS history; don't equate new docs, a license or PRs in one's own repo with a qualifying contribution record.
+6. If qualification is established, finalize the form using [the application draft](CLAUDE_OSS_APPLICATION.md), review the terms, and submit a single accurate application.
 
-## Suggested positioning
+## Evidence
 
-Present the project as a **promising early-stage educational open-source initiative**, not as a widely adopted dependency or finished AI language-learning application. Describe the societal gap and the specific next six months of work without making claims that cannot be verified.
+- [GitHub](https://github.com/Bunyodbek1505/LinguaWay)
+- [Public demo](https://jade-zabaione-eaf2e5.netlify.app/)
+- [Netlify hosting PR #5](https://github.com/Bunyodbek1505/LinguaWay/pull/5)
+- [Anthropic program terms](https://www.anthropic.com/claude-for-oss-terms)
 
-The full rationale and form-ready English answers are in [CLAUDE_OSS_APPLICATION.md](CLAUDE_OSS_APPLICATION.md).
+This is a real readiness assessment, not a claim of award eligibility or production completion. No code deployment or public visibility change is proposed by this document.
