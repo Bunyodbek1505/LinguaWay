@@ -29,7 +29,19 @@ Database-dependent behavior requires local Supabase and matching environment val
 6. Respect copyright, software licenses and user privacy.
 7. Wait for maintainer review before considering a change accepted.
 
-Good first contributions may include documentation improvements, accessibility fixes, test coverage and small UI improvements. Avoid spam pull requests or fabricated engagement metrics.
+## Starter contributions with real project value
+
+Pick one task that matches your skills; discuss the scope with the maintainer before starting. The game-related tasks should target the playable branch after its integration, not the current foundation.
+
+| Task | Acceptance criteria |
+| --- | --- |
+| Reproduce a guest-demo bug | Steps, browser/device, expected vs actual behavior, and a regression test when feasible; no credentials or personal learner data. |
+| Keyboard and touch accessibility | Verify the restaurant mission can be completed without a mouse on a desktop and with touch on a phone; fix a reproducible barrier and document the test. |
+| Uzbek/English scenario localization | Review the A1/A2 dialogue and Uzbek hints for linguistic accuracy; submit a focused correction with an explanation. |
+| Scenario portability | Propose a versioned format for objectives, dialogue and vocabulary that an independent project could consume; include a small example and validation test. |
+| Offline/disabled-service behavior | Add regression tests showing the guest mission remains usable without AI credentials or a hosted database. |
+
+Review the existing PR stack before starting, so contributions do not duplicate work. Contributions should solve actual problems; avoid spam, automated metric padding, self-controlled alternate accounts and fabricated engagement. Independent contributors choose their own work and authorship; maintainers review each contribution on merit.
 
 ## Security reports
 
