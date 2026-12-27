@@ -1,51 +1,40 @@
-# Claude for Open Source — LinguaWay application draft
+# Claude for Open Source — LinguaWay application preparation
 
-> **Status:** Draft for maintainer review, not evidence of acceptance or eligibility. Facts reviewed against the repository on 2026-12-26. Do not claim users, downloads, stars, external contributors, or published functionality that cannot be verified.
+**Updated: 2026-12-27. Draft only; do not submit until the applicant's eligibility is verified.**
 
-## Applicant details
+## Current project evidence
 
-- **GitHub handle:** Bunyodbek1505
-- **Repository:** https://github.com/Bunyodbek1505/LinguaWay
-- **Role:** Founder and maintainer
-- **Project stage:** Early development / technical foundation
-- **Repository visibility on 2026-12-26:** Private. Make public only after a security and licensing review.
-- **Email:** Use the correct Claude account email and verified GitHub email in the official form.
+- GitHub: https://github.com/Bunyodbek1505/LinguaWay (public).
+- Working browser demo: https://jade-zabaione-eaf2e5.netlify.app/
+- Independent demo walkthrough on December 26: enter the bistro, talk to Maya, order a meal and drink, request the bill; 3/3 objectives completed, 30 demo XP.
+- The demo is a scripted A1/A2 language-learning experience with English practice and Uzbek guidance, not live AI or production learner tracking.
+- The default branch has the technical foundation. See [playable prototype PR #2](https://github.com/Bunyodbek1505/LinguaWay/pull/2), [learning backend PR #3](https://github.com/Bunyodbek1505/LinguaWay/pull/3), [pilot safeguards PR #4](https://github.com/Bunyodbek1505/LinguaWay/pull/4), and [Netlify hosting PR #5](https://github.com/Bunyodbek1505/LinguaWay/pull/5). These are open PRs, not merged or proof of hosted live functionality.
+- PR #5 reports 12 Node tests, four database migrations, two SQL assertion scripts, and three browser tests passing locally. Hosted Supabase, actual Telegram sessions and paid AI/voice calls remain unverified. The latest branch also has a failing Vercel deployment status; that does not establish a Netlify failure.
+- No root LICENSE was found on main or the Netlify branch. A public repository alone is not an open-source license. A rights review and the owner's license choice are required.
+- No verified qualifying downstream dependency, monthly package download, external-contributor or significant ecosystem reliance evidence was identified. The official program evaluates the individual, so other qualifying OSS work may be relevant.
 
-## Field 1 — Project reach and impact
+## Intended use of Claude Ultra (English draft)
 
-LinguaWay is an early-stage, developer-led project aiming to make conversational language practice more accessible through a Telegram Mini App. The vision is to help learners practise useful real-world interactions through interactive scenarios, text and speech, with feedback they can act on. Telegram provides a familiar entry point for learners who may not want to install a separate application.
+I am developing LinguaWay, a browser-based language-learning game that helps learners practise everyday situations in context. The public prototype has a working 2D town and restaurant mission with English practice and Uzbek guidance: learners order a meal, choose a drink and request the bill. It is currently a scripted demonstration rather than a live AI service.
 
-The repository currently contains a working foundation for development rather than a finished learning product: a React, Vite and TypeScript frontend, Node.js integration endpoints, Telegram bot plumbing, Supabase database connectivity, AI text and transcription service interfaces, and automated CI checks. The learning scenarios, conversational experience, learner progress and broader product features remain on the roadmap. The frontend still includes the starter interface.
+I would use six months of Claude Ultra, particularly Claude Code, to develop this foundation into reliable, reusable educational software. My priorities would be to document a scenario format, improve the mission and dialogue engine, add meaningful regression tests, evaluate accessibility on mobile and keyboard interfaces, and strengthen authentication, privacy and database access before enabling real learner progress or AI voice interaction. I would also use it to maintain concise contributor documentation, review changes and create reproducible examples that other developers and educators can adapt.
 
-I want LinguaWay to grow into an openly documented, reproducible project that other developers and educators can study, improve and adapt. I intend to publish clear contribution guidelines, improve the initial learner experience, add tests and demonstrate the architecture with a usable MVP.
+This matters because building a safe, maintainable educational game involves much more than implementing a demo. Claude would help me make complex frontend, backend and test changes more efficiently while checking the results with automated tests and human review. I would use the subscription personally as a development tool, not as an entitlement for production API calls.
 
-**Impact evidence:** The repository was private when this draft was prepared, and public usage figures or qualifying community contribution counts have not been established. This is a description of the problem addressed and intended public benefit, **not** a claim of existing large-scale adoption. I am applying for discretionary consideration based on the intended educational and developer ecosystem value.
+## Qualification explanation — not ready to submit
 
-## Field 2 — How will you use the subscription?
+The separate qualification field is limited to 500 words. Add only verified evidence of an existing program track, with direct source links to the applicable project, approved license, public contributions and downstream ecosystem reliance or the relevant published threshold. Do not treat the demo, planned public contribution, or the project’s importance to its developer as proof of eligibility.
 
-I would use the six months of Claude Ultra to accelerate the development and long-term maintainability of LinguaWay as an open-source educational project.
+- Account: Bunyodbek1505; public repository history dates back to 2022.
+- Recent public project activity: commits and open PRs in December 2026. Whether this meets public open-source activity depends on approved-license work and the applicant's actual role.
+- Eligibility track: not verified. No external public merged PR in the last 12 months was found in the available GitHub search. Review any additional independently verifiable OSS work before concluding.
+- The applicant must also satisfy age, residency, account standing, affiliation and other general requirements under the official terms.
 
-My first priority is to turn the existing technical foundation into a useful MVP: replace the starter screen with a clear Telegram-first interface, add guided everyday conversation scenarios, and connect text, speech transcription and AI feedback into a safe, testable end-to-end flow. Claude would help me reason about complex frontend/backend changes, design smaller reusable modules and review security-sensitive authentication and API boundaries.
+## Submission decision
 
-I would also use it to write meaningful automated tests, improve accessibility and mobile performance, prepare contributor-friendly documentation, review pull requests and maintain a transparent issue roadmap. Language-learning interactions need carefully designed feedback, understandable explanations and thoughtful handling of learner data; Claude would support iterative evaluation and quality improvement.
+Do not submit an unsupported eligibility claim or duplicate application. First confirm the eligibility track and the lawful open-source license/rights for the qualifying project. Review the final form and applicant details. The program is a personal six-month subscription; overages may be charged, and acceptance is discretionary.
 
-This subscription matters because I am developing and maintaining the project with limited resources. It would allow me to spend more time on implementation, testing, documentation and genuine community contributions while keeping the project accessible to learners and prospective contributors. I would verify AI-generated code and never treat the model as a substitute for testing, security review or human educational judgment.
+Official application: https://claude.com/contact-sales/claude-for-oss  
+Official terms: https://www.anthropic.com/claude-for-oss-terms
 
-## Before submitting
-
-1. Verify that you meet the program's baseline terms and an eligibility track. The published high-volume thresholds are **not established** for this repo. Anthropic can consider exceptional ecosystem impact at its discretion, but acceptance is not guaranteed.
-2. Run a secrets, dependency, data privacy and third-party asset/license audit before making the repository public.
-3. Choose and add an actual OSI-approved license only if you own or can license all included code and assets. **No license was present at the repository root during review.** Don't claim it is open source until the repository is publicly accessible and properly licensed.
-4. Verify all technical claims against released code. The Telegram integration, database health checks and AI interfaces do not by themselves constitute a complete language-learning experience.
-5. Add a screenshot or short demo **only after** a working MVP exists; do not use mockups as proof of production capabilities.
-6. Verify your GitHub activity in the last 90 days, account age, country availability and other general terms directly from the official program.
-7. Use the official application page: https://claude.com/contact-sales/claude-for-oss
-
-## Evidence links
-
-- Repository: https://github.com/Bunyodbek1505/LinguaWay
-- CI: https://github.com/Bunyodbek1505/LinguaWay/blob/main/.github/workflows/ci.yml
-- Application roadmap: [ROADMAP.md](ROADMAP.md)
-- Contribution process: [../CONTRIBUTING.md](../CONTRIBUTING.md)
-
-**Note:** This application text is intentionally candid about project maturity. Never present a planned feature as shipped or invent GitHub metrics.
+See [repository review](REPOSITORY_REVIEW.md) for the preparation status.
