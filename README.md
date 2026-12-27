@@ -8,7 +8,7 @@ LinguaWay is an early-stage interactive language-learning game. Its browser demo
 - [Latest implementation and CI evidence](https://github.com/Bunyodbek1505/LinguaWay/pull/5)
 - [Roadmap](docs/ROADMAP.md) · [Contributing](CONTRIBUTING.md)
 
-**Project status:** the default branch provides the development foundation. The game, gated learning backend and Netlify configuration are currently in open pull requests. The public demo uses scripted dialogue, not live AI. A full hosted Telegram/voice/persistence release has not been verified. An open-source license is pending rights review; public visibility does not itself grant redistribution rights.
+**Project status:** the default branch provides the development foundation. The game, gated learning backend and Netlify configuration are currently in open pull requests. The public demo uses scripted dialogue, not live AI. A full hosted Telegram/voice/persistence release has not been verified. The owner has approved the [MIT license](LICENSE) for original project software on this review branch. Third-party dependencies and assets remain subject to their separate terms; see [third-party notices](THIRD_PARTY_NOTICES.md). The main branch has not yet incorporated this license.
 
 
 Til o‘rganish uchun Telegram Mini App. Frontend: React, Vite, TypeScript va Phaser. Backend: Supabase Postgres, Auth, Storage va Edge Functions; grammY bot va OpenAI API server funksiyalari. Hosting: Vercel.
