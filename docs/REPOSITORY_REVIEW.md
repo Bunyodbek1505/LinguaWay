@@ -10,11 +10,15 @@ Reviewed: 2026-12-27
 | Account history | Public repository history from 2022; recent LinguaWay activity in December 2026 |
 | Demo | Working Netlify browser demo: three restaurant objectives completed, +30 demo XP |
 | Latest development | PRs #2–#5 form an unmerged stack: game, gated backend, pilot testing, Netlify adapter |
-| Tests | Latest PR reports 12 Node tests, four migrations/two SQL assertions, and three browser tests locally |
+| Tests | [GitHub Actions run 21](https://github.com/Bunyodbek1505/LinguaWay/actions/runs/51901139277): install, unit, DB, lint, build and browser E2E passed on the Netlify branch |
 | Hosted live backend | Not established; Telegram, hosted Supabase, paid AI/voice remain gated |
 | License | No root LICENSE found on main or Netlify branch; OSI license/rights review pending |
 | Ecosystem reach | No qualifying dependency/adoption or external contribution threshold verified |
 | Application | Intended-use draft updated; qualifications not yet verified; not submitted |
+
+## Read-only source and history review
+
+A targeted scan of the 14 reachable commits and 140 unique text blob/path pairs on December 27 found no common secret-pattern matches or sensitive credential filenames. This is a limited scan, not a security guarantee. Third-party dependency license metadata and tracked images/SVGs need a provenance/notice review before an OSS release; the owner must confirm rights to the code and original assets. The repo currently has no root license.
 
 ## Next release steps
 
