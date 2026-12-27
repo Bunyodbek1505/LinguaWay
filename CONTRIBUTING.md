@@ -7,7 +7,7 @@ Thank you for your interest in making language practice more accessible. LinguaW
 - Open an issue to discuss substantial changes before investing time in implementation.
 - Follow the setup instructions in [README.md](README.md), using Node.js 24 and npm.
 - Copy `.env.example` to `.env.local`, and **never commit real tokens, audio recordings, learner data, or credentials**.
-- The repository does not yet include a confirmed open-source license. Until a license is explicitly added, do not assume broad permissions to reuse or redistribute its contents.
+- Original project code and documentation on this review branch have an owner-approved [MIT license](LICENSE). Check [third-party notices](THIRD_PARTY_NOTICES.md) before using external material. By contributing, confirm that you have the right to submit your changes under the project license.
 
 ## Local checks
 
