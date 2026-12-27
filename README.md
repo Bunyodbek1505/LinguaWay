@@ -1,5 +1,16 @@
 # LinguaWay
 
+**Explore. Speak. Learn.**
+
+LinguaWay is an early-stage interactive language-learning game. Its browser demo guides learners through a small 2D town and a restaurant, with English A1/A2 practice, Uzbek task guidance and session-only XP.
+
+- [Try the live scripted demo](https://jade-zabaione-eaf2e5.netlify.app/)
+- [Latest implementation and CI evidence](https://github.com/Bunyodbek1505/LinguaWay/pull/5)
+- [Roadmap](docs/ROADMAP.md) · [Contributing](CONTRIBUTING.md)
+
+**Project status:** the default branch provides the development foundation. The game, gated learning backend and Netlify configuration are currently in open pull requests. The public demo uses scripted dialogue, not live AI. A full hosted Telegram/voice/persistence release has not been verified. The owner has approved the [MIT license](LICENSE) for original project software on this review branch. Third-party dependencies and assets remain subject to their separate terms; see [third-party notices](THIRD_PARTY_NOTICES.md). The main branch has not yet incorporated this license.
+
+
 Til o‘rganish uchun Telegram Mini App. Frontend: React, Vite, TypeScript va Phaser. Backend: Supabase Postgres, Auth, Storage va Edge Functions; grammY bot va OpenAI API server funksiyalari. Hosting: Vercel.
 
 ## Tuzilma
@@ -97,7 +108,7 @@ POST /api/text JSON formatida input maydonini qabul qiladi. POST /api/transcribe
 
 ## GitHub va Vercel preview
 
-GitHub private repository: https://github.com/Bunyodbek1505/LinguaWay . Birinchi push uchun git push -u origin main. GitHub Actions CI ni push yoki pull request ishga tushiradi.
+GitHub repository: https://github.com/Bunyodbek1505/LinguaWay (public). Birinchi push uchun git push -u origin main. GitHub Actions CI ni push yoki pull request ishga tushiradi.
 
 https://vercel.com/ da GitHub repository ni import qiling. Root Directory — repository ildizi; Install Command — npm ci; Build Command — npm run build; Output Directory — linguaway_front/dist. vercel.json bu sozlamalarni beradi. Node.js 24 ni tanlang. Preview environment uchun yuqoridagi Supabase va OpenAI qiymatlarini hamda TELEGRAM_BOT_TOKEN, TELEGRAM_WEBHOOK_SECRET, MINI_APP_URL ni kiriting. Secret qiymatlar faqat serverga tegishli. Preview uchun alohida test bot va Supabase loyihasidan foydalaning.
 
