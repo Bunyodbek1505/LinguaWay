@@ -1,6 +1,6 @@
 # Contributing to LinguaWay
 
-Thank you for your interest in making language practice more accessible. LinguaWay is in early development: the repository currently contains technical infrastructure and a starter UI, not a complete learning game.
+Thank you for your interest in making language practice more accessible. LinguaWay is in early development. The default branch contains the technical foundation; a playable scripted restaurant demo is available at https://jade-zabaione-eaf2e5.netlify.app/, with the game and gated server features in open PRs #2–#5. Use the actual branch's README and keep live services disabled unless approved.
 
 ## Before contributing
 
@@ -17,7 +17,7 @@ npm run lint
 npm run build
 ```
 
-Database-dependent behavior requires local Supabase and matching environment values; see the root README.
+Database-dependent behavior requires local Supabase and matching environment values; see the root README. The latest Netlify development branch also documents unit, database and browser tests, and the guest demo can run without AI keys. Use synthetic fixtures only.
 
 ## Pull requests
 
