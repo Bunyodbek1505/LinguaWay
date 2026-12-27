@@ -5,7 +5,8 @@ This roadmap distinguishes **verified demo behavior**, development-branch work a
 ## Phase 0 — Open-source readiness and safety
 
 - [ ] Review all tracked files and Git history for leaked secrets, sensitive logs, copyrighted images and third-party license obligations.
-- [ ] Choose an OSI-approved license after rights verification; publish the repository if appropriate.
+- [x] Owner selected MIT for original software; license and scope notice added on documentation PR #1.
+- [ ] Finish third-party asset and dependency provenance review; review and merge the license into the default branch.
 - [x] Playable product shell and scripted A1/A2 bistro experience verified in the public demo (implementation PR #2; not merged).
 - [ ] Document supported run paths, environment variables and local setup.
 - [x] Latest Netlify development branch passed install, unit/DB checks, lint, build and browser E2E in GitHub Actions run 21.
