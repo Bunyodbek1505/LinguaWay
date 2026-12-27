@@ -1,15 +1,16 @@
 import { createClient } from '@supabase/supabase-js'
-import type { IncomingMessage, ServerResponse } from 'node:http'
+import type { ApiRequest, ApiResponse } from './modules/learning/http.js'
 import { generateText, transcribeAudio } from './ai.js'
+import { learningHandler } from './modules/learning/routes.js'
 
-type Request = IncomingMessage & { body?: unknown }
+type Request = ApiRequest
 
-function json(res: ServerResponse, status: number, body: unknown): void {
+function json(res: ApiResponse, status: number, body: unknown): void {
   res.writeHead(status, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' })
   res.end(JSON.stringify(body))
 }
 
-async function authorize(req: Request, res: ServerResponse): Promise<boolean> {
+async function authorize(req: Request, res: ApiResponse): Promise<boolean> {
   const token = /^Bearer (\S+)$/i.exec(req.headers.authorization || '')?.[1]
   if (!token) { json(res, 401, { error: 'Authentication required' }); return false }
   const url = process.env.SUPABASE_URL
@@ -47,9 +48,13 @@ async function readBody(req: Request, limit: number): Promise<Buffer> {
   return Buffer.concat(chunks)
 }
 
-export async function aiHandler(req: Request, res: ServerResponse, kind: 'text' | 'transcribe'): Promise<void> {
+export async function aiHandler(req: Request, res: ApiResponse, kind: 'text' | 'transcribe'): Promise<void> {
+  if (kind === 'transcribe' && /^Bearer lw_/i.test(req.headers.authorization ?? '')) {
+    return learningHandler(req,res,'transcribe')
+  }
   if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); json(res, 405, { error: 'Method not allowed' }); return }
   try {
+    if (process.env.LINGUAWAY_LIVE_AI_ENABLED !== 'true' || process.env.LINGUAWAY_LEGACY_AI_ENABLED !== 'true' || process.env.LINGUAWAY_TELEGRAM_AUTH_ENABLED === 'true') { json(res, 503, { error: 'Legacy AI route not enabled' }); return }
     if (!await authorize(req, res)) return
     if (kind === 'text') {
       const body = JSON.parse((await readBody(req, 16_384)).toString()) as { input?: unknown }

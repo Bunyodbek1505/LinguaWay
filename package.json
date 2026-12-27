@@ -3,9 +3,17 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "workspaces": ["linguaway_front", "linguaway_back", "shared"],
-  "engines": { "node": "24.x" },
+  "workspaces": [
+    "linguaway_front",
+    "linguaway_back",
+    "shared"
+  ],
+  "engines": {
+    "node": "24.x"
+  },
   "devDependencies": {
+    "@electric-sql/pglite": "0.6.4",
+    "@playwright/test": "1.66.1",
     "@types/node": "^24.0.0",
     "supabase": "^3.6.0",
     "tsx": "^4.0.0",
@@ -17,6 +25,9 @@
     "build": "npm run build --workspace=linguaway_front",
     "typecheck:server": "tsc -p tsconfig.server.json",
     "lint": "npm run lint --workspace=linguaway_front && npm run typecheck:server",
-    "supabase": "supabase"
+    "test": "node --import tsx --test tests/*.test.mjs",
+    "supabase": "supabase",
+    "test:db": "node tests/db.mjs",
+    "test:e2e": "playwright test"
   }
 }
