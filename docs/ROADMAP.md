@@ -1,15 +1,17 @@
 # LinguaWay roadmap
 
-This roadmap describes **planned work**, not implemented features. Tasks are arranged to prioritize an honest, usable, secure MVP before further gamification.
+This roadmap distinguishes **verified demo behavior**, development-branch work and future release milestones. The public Netlify demo is playable; main is still a foundation and PRs #2–#5 are not merged. See the [readiness review](REPOSITORY_REVIEW.md). Tasks prioritize a secure, usable MVP before further gamification.
 
 ## Phase 0 — Open-source readiness and safety
 
 - [ ] Review all tracked files and Git history for leaked secrets, sensitive logs, copyrighted images and third-party license obligations.
 - [ ] Choose an OSI-approved license after rights verification; publish the repository if appropriate.
-- [ ] Replace the Vite starter screen with an honest project introduction or basic product shell.
+- [x] Playable product shell and scripted A1/A2 bistro experience verified in the public demo (implementation PR #2; not merged).
 - [ ] Document supported run paths, environment variables and local setup.
-- [ ] Verify lint, typecheck and build on clean installations and CI.
-- [ ] Prepare a short, verifiable demo and clear issue labels.
+- [x] Latest Netlify development branch passed install, unit/DB checks, lint, build and browser E2E in GitHub Actions run 21.
+- [ ] Recheck the final intended release commit before publication.
+- [x] Public scripted demo verified: 3/3 restaurant tasks, 30 demo XP.
+- [ ] Add clear, substantive issue labels and genuine contribution pathways.
 
 ## Phase 1 — First usable learning experience (MVP)
 
