@@ -38,9 +38,18 @@ test('guest demo: real canvas, three restaurant goals, no live API calls',async(
   await expect(page.locator('canvas')).toBeVisible()
   await walk(page)
   const input=page.getByRole('textbox',{name:'Your English reply'})
-  for(const text of ['I would like pasta, please.','Can I have water, please?','Could I have the bill, please?']){
+  const send = async (text: string) => {
     await input.fill(text);await page.getByRole('button',{name:'Send',exact:true}).click()
   }
+  await send("I don't want soup")
+  await expect(page.locator('.goal-hint')).toContainText('Order a meal')
+  await expect(page.getByText('Try again.',{exact:false})).toBeVisible()
+  await send('I would like pasta, please.')
+  await send('Can I have water, please?')
+  await send("I don't need the bill yet")
+  await expect(page.locator('.goal-hint')).toContainText('Ask for the bill')
+  await expect(page.getByText('Mission complete!',{exact:false})).toHaveCount(0)
+  await send('Could I have the bill, please?')
   await expect(page.getByText('Mission complete!',{exact:false}).first()).toBeVisible()
   await expect(page.locator('.messages')).toContainText('Your total is $11')
   await expect(page.locator('.xp-pill')).toContainText('30')

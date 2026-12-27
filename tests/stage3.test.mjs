@@ -33,3 +33,27 @@ test('collision prevents entry, slides along walls, and clamps bounds', () => {
   assert.deepEqual(movePlayer({ x: 20, y: 20 }, { x: -30, y: -30 }, bounds, block), { x: 14, y: 14 })
   assert.equal(distance({ x: 0, y: 0 }, { x: 3, y: 4 }), 5)
 })
+
+test('guest demo refuses negated and ambiguous requests without awarding progress', () => {
+  const start = newSession('A2')
+  for (const phrase of ["I don't want soup", "I don’t want soup", "No soup, please", "Between pasta and soup, I'd like pasta"]) {
+    const rejected = submitTurn(start, phrase)
+    assert.equal(rejected.step, 'order')
+    assert.equal(rejected.ordered, null)
+    assert.equal(rejected.accepted, 0)
+    assert.match(rejected.feedback, /Try again/)
+  }
+  const meal = submitTurn(start, 'Pasta, please.')
+  const rejectedDrink = submitTurn(meal, 'I do not need water.')
+  assert.equal(rejectedDrink.step, 'drink')
+  assert.equal(rejectedDrink.drink, null)
+  assert.equal(rejectedDrink.accepted, 1)
+  const drink = submitTurn(meal, 'Can I have water?')
+  const rejectedBill = submitTurn(drink, "I don't need the bill yet.")
+  assert.equal(rejectedBill.step, 'bill')
+  assert.equal(rejectedBill.accepted, 2)
+  const complete = submitTurn(rejectedBill, 'Could I have the bill, please?')
+  assert.equal(complete.step, 'complete')
+  assert.equal(complete.accepted, 3)
+  assert.match(complete.messages.at(-1).text, /\$11/)
+})

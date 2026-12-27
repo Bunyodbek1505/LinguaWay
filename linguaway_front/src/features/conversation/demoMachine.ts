@@ -39,8 +39,15 @@ export function newSession(level: LanguageLevel): DemoSession {
 export function submitTurn(session: DemoSession, input: string): DemoSession {
   const text = input.trim().slice(0, 400)
   if (!text || session.step === 'complete') return session
-  const words: string[] = text.toLowerCase().match(/[a-z]+/g) ?? []
-  const match = (options: readonly string[]) => options.find(word => words.includes(word))
+  // Conservative scripted matching: refusals and ambiguous choices do not
+  // earn progress. This is not a general English grammar or intent classifier.
+  const normalized = text.toLowerCase().replace(/[’]/g, "'")
+  const words: string[] = normalized.match(/[a-z]+/g) ?? []
+  const negation = /\b(?:no|not|never|without|instead|don't|can't|cannot|won't|wouldn't|isn't|aren't|haven't|hasn't)\b/.test(normalized)
+  const match = (options: readonly string[]) => {
+    const matches = options.filter(word => words.includes(word))
+    return !negation && matches.length === 1 ? matches[0] : undefined
+  }
   const next = {
     ...session,
     attempts: session.attempts + 1,
@@ -64,7 +71,7 @@ export function submitTurn(session: DemoSession, input: string): DemoSession {
       next.step = 'bill'
       response = `One ${drink}. Enjoy your meal! Let me know when you are ready for the bill.`
     }
-  } else if (match(['bill', 'check'])) {
+  } else if (!negation && (words.includes('bill') || words.includes('check'))) {
     const total = menu.filter(item => [session.ordered, session.drink].includes(item.name.toLowerCase())).reduce((sum, item) => sum + item.price, 0)
     next.step = 'complete'
     response = `Of course! Your total is $${total}. Thank you for visiting!`

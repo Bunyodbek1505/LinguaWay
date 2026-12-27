@@ -1,5 +1,25 @@
 # LinguaWay
 
+**Explore. Speak. Learn.**
+
+LinguaWay is an open-source, browser-first language-practice game. Learners walk through a small 2D town, enter the Green Bistro, and practise everyday A1/A2 English through a conversation with Maya. Uzbek hints and useful English examples help learners complete the meal, drink and bill objectives.
+
+- [Try the public demo](https://jade-zabaione-eaf2e5.netlify.app/) (scripted dialogue; the deployed revision may differ from this source).
+- [Architecture](docs/MVP_ARCHITECTURE.md) · [Roadmap](docs/ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT license](LICENSE)
+
+## Quick start — no accounts or AI keys needed
+
+With Node.js 24 and npm:
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the URL printed by Vite. Walk using WASD, arrow keys, touch controls or a destination click. Enter the restaurant, approach Maya and complete the three English practice goals. XP is session-only in guest mode.
+
+The script uses simple deterministic matching, not a general grammar assessment or live AI. It rejects ambiguous and negated orders rather than guessing. The Telegram sign-in, AI and voice code is gated and off by default; no hosted learner data or paid API calls are required for the guest demo.
+
 Til o‘rganish uchun Telegram Mini App. Frontend: React, Vite, TypeScript va Phaser. Backend: Supabase Postgres, Auth, Storage va Edge Functions; grammY bot va OpenAI API server funksiyalari. Hosting: Netlify (React static build + Node.js Functions).
 
 ## O‘ynaladigan prototip (bosqich 3)
